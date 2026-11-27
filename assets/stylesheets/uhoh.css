@@ -5,3 +5,4 @@
 table.list.failures td.buttons, div.buttons {text-align: center;}
 table.list.failures td.path { white-space: nowrap; }
 .failures .http-method, .info .http-method { font-family: monospace; font-weight: bold; }
+table.list.failures td.name { overflow-wrap: anywhere; }

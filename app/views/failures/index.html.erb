@@ -26,7 +26,7 @@
         <td class="name">
           <%= link_to failure_path(failure), :class => "nostyle" do %>
             <strong><%= h failure.name %></strong><br>
-            <%= h failure.short_message %>
+            <%= truncate(failure.short_message, length: 200) %>
           <% end %>
         </td>
         <td class="path"><%= failure_request(failure) %></td>
