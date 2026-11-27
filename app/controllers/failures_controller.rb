@@ -27,9 +27,12 @@ class FailuresController < ApplicationController
 
   def update
     @failure = Failure.find(params[:id].to_i)
-    @failure.acknowledge! if params[:acknowledged] == "1"
-    @failure.acknowledge_similar_failures if params[:acknowledged] == "similar"
-    @failure.acknowledge_all_failures if params[:acknowledged] == "all"
+    count = case params[:acknowledged]
+            when "1" then @failure.acknowledge! ? 1 : 0
+            when "similar" then @failure.acknowledge_similar_failures
+            when "all" then @failure.acknowledge_all_failures
+            end
+    flash[:notice] = l(:notice_failures_acknowledged, count: count) if count
     redirect_to failures_path
   end
 

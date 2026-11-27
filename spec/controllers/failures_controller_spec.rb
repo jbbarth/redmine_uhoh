@@ -88,6 +88,12 @@ describe FailuresController, type: :controller do
       assert @other_failure.reload.acknowledged?
     end
 
+    it "tells how many failures have been acknowledged" do
+      @other_failure.acknowledge!
+      put :update, params: {:id => @failure.id, :acknowledged => "all"}
+      expect(flash[:notice]).to eq "2 failures acknowledged."
+    end
+
     it "should not accept updates on any other parameter" do
       old_attributes = @failure.attributes
       put :update, params: {:id => @failure.id, :failure => {:name => "Blah", :context => "Foo"}}

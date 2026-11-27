@@ -24,6 +24,7 @@ class Failure < ApplicationRecord
 
   def compute_signature
     msg = short_message.gsub(/<([A-Z]\w+):0x\w+>/){ "<#{$1}:xxx>" }
+                       .gsub(/(\bid\b['"`]?\s*=\s*)\d+/, '\1xxx')
     self.signature = "#{name}|#{msg}"
   end
 
@@ -34,11 +35,11 @@ class Failure < ApplicationRecord
   end
 
   def acknowledge_similar_failures
-    Failure.where(signature: self.signature).update_all(:acknowledged => true,
-                                                      :acknowledged_user_id => User.current.id)
+    Failure.not_acknowledged.where(signature: self.signature).update_all(:acknowledged => true,
+                                                                         :acknowledged_user_id => User.current.id)
   end
 
   def acknowledge_all_failures
-    Failure.update_all(:acknowledged => true, :acknowledged_user_id => User.current.id)
+    Failure.not_acknowledged.update_all(:acknowledged => true, :acknowledged_user_id => User.current.id)
   end
 end

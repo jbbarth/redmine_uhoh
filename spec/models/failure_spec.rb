@@ -34,6 +34,17 @@ describe "Failure" do
     expect(failure.signature).to eq "Exception|blah:57 hi <Model:xxx> foo"
   end
 
+  it "ignores record ids in the signature" do
+    failure = Failure.create!(:name => "ActiveRecord::RecordNotFound",
+                              :message => "Couldn't find User with 'id'=50 [WHERE `users`.`type` IN ('User', 'AnonymousUser')]")
+    similar = Failure.create!(:name => "ActiveRecord::RecordNotFound",
+                              :message => "Couldn't find User with 'id'=88 [WHERE `users`.`type` IN ('User', 'AnonymousUser')]")
+    other = Failure.create!(:name => "ActiveRecord::RecordNotFound", :message => "Couldn't find Issue with id=50")
+    expect(failure.signature).to eq "ActiveRecord::RecordNotFound|Couldn't find User with 'id'=xxx [WHERE `users`.`type` IN ('User', 'AnonymousUser')]"
+    expect(similar.signature).to eq failure.signature
+    expect(other.signature).to eq "ActiveRecord::RecordNotFound|Couldn't find Issue with id=xxx"
+  end
+
   it "should #url" do
     failure = Failure.create!(:message => "#{Rails.root}/blah:57 hi\ndetails", :path => "/details")
     expect(failure.url).to eq "/details"

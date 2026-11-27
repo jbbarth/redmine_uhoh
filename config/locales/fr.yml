@@ -6,3 +6,6 @@ fr:
   label_acknowledge_similar_html: "Acquitter<br/>les erreurs similaires"
   label_acknowledge_all: "Acquitter toutes les erreurs"
   label_create_test_exception: "Créer une erreur de test"
+  notice_failures_acknowledged:
+    one: "1 erreur acquittée."
+    other: "%{count} erreurs acquittées."
